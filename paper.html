@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {% if paper.title %}
+        <title>{{ paper.title }}</title>
+    {% else %}
+        <title>Paper View</title>
+    {% endif %}
+{% endblock %}
+
+{% block main %}
+<div class="container py-4">
+    <h2 class="mb-4">{{ paper.title }}</h2>
+
+    <!-- DOI, Year, Citations, Link Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <strong>DOI:</strong> {{ paper.doi }}
+                </div>
+                <div class="col-md-6 mb-2">
+                    <strong>Published:</strong> {{ paper.publishing_year }}
+                </div>
+                <div class="col-md-6 mb-2">
+                    <strong>Citations:</strong> {{ paper.citations_count }}
+                </div>
+                <div class="col-md-6 mb-2">
+                    <strong>Link:</strong> 
+                    <a href="{{ paper.link }}" target="_blank">{{ paper.link }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authors Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Authors</h5>
+            <ul class="mb-0">
+                {% for author in authors %}
+                    <a href="{% url 'author_detail' %}?name={{ author.name }}" class="text-decoration-none text-primary">{{author.name}}</a><br>
+                {% empty %}
+                    <li>No authors found.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Topics Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Topics</h5>
+            <ul class="mb-0">
+                {% for topic in topics %}
+                    <li>{{ topic.keyword }}</li>
+                {% empty %}
+                    <li>No keywords assigned.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Abstract Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Abstract</h5>
+            <p class="mb-0">{{ paper.abstract }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
